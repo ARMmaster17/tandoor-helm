@@ -8,11 +8,8 @@ data:
   SECRET_KEY_FILE: {{ .Values.tandoor.config.SECRET_KEY_FILE | quote }}
   ALLOWED_HOSTS: {{ .Values.tandoor.config.ALLOWED_HOSTS | quote }}
   DB_ENGINE: {{ .Values.tandoor.config.DB_ENGINE | quote }}
-  POSTGRES_HOST: {{ .Values.tandoor.config.POSTGRES_HOST | default (include "tandoor-helm.postgresServiceName" .) | quote }}
-  POSTGRES_DB: {{ .Values.tandoor.config.POSTGRES_DB | quote }}
-  POSTGRES_PORT: {{ .Values.tandoor.config.POSTGRES_PORT | quote }}
-  POSTGRES_USER: {{ .Values.tandoor.config.POSTGRES_USER | quote }}
-  POSTGRES_PASSWORD_FILE: {{ .Values.tandoor.config.POSTGRES_PASSWORD_FILE | quote }}
+  POSTGRES_HOST: {{ include "tandoor-helm.postgresServiceName" . | quote }}
+  POSTGRES_PORT: {{ .Values.postgres.service.port | quote }}
   DATABASE_URL: {{ .Values.tandoor.config.DATABASE_URL | quote }}
   DB_OPTIONS: {{ .Values.tandoor.config.DB_OPTIONS | quote }}
 

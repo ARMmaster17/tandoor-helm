@@ -15,14 +15,28 @@ Helm chart for Tandoor Recipes adapted from the official Docker Compose setup.
 You can provide these explicitly, or let the chart generate them:
 
 - `tandoor.secrets.secretKey`
-- `tandoor.secrets.postgresPassword`
 
-If omitted, the chart will generate both values and store them in the created Secret.
+If omitted, the chart will generate the value and store it in the created Secret.
 On upgrades, existing values are preserved.
 
 If you already have a secret containing `SECRET_KEY` and `POSTGRES_PASSWORD`, set:
 
 - `tandoor.existingSecret`
+
+## Postgres credential management
+
+The chart now manages all `POSTGRES_*` runtime values internally:
+
+- `POSTGRES_HOST` and `POSTGRES_PORT` are derived from chart resources.
+- `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` are generated and stored in the chart Secret.
+
+To retrieve generated values:
+
+```bash
+kubectl get secret <release>-tandoor-helm-env -o jsonpath='{.data.POSTGRES_DB}' | base64 -d
+kubectl get secret <release>-tandoor-helm-env -o jsonpath='{.data.POSTGRES_USER}' | base64 -d
+kubectl get secret <release>-tandoor-helm-env -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d
+```
 
 ## Full configuration
 

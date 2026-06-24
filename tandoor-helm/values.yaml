@@ -17,11 +17,6 @@ tandoor:
     SECRET_KEY_FILE: ""
     ALLOWED_HOSTS: recipies.example.com
     DB_ENGINE: django.db.backends.postgresql
-    POSTGRES_HOST: ""
-    POSTGRES_DB: djangodb
-    POSTGRES_PORT: "5432"
-    POSTGRES_USER: djangouser
-    POSTGRES_PASSWORD_FILE: ""
     DATABASE_URL: ""
     DB_OPTIONS: "{}"
 
@@ -134,7 +129,6 @@ tandoor:
   existingSecret: ""
   secrets:
     secretKey: ""
-    postgresPassword: ""
     hcaptchaSecret: ""
     ldapBindPassword: ""
     emailHostPassword: ""

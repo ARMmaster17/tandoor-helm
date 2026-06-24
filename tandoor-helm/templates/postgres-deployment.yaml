@@ -34,9 +34,15 @@ spec:
               protocol: TCP
           env:
             - name: POSTGRES_DB
-              value: {{ .Values.tandoor.config.POSTGRES_DB | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "tandoor-helm.secretName" . }}
+                  key: POSTGRES_DB
             - name: POSTGRES_USER
-              value: {{ .Values.tandoor.config.POSTGRES_USER | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "tandoor-helm.secretName" . }}
+                  key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
