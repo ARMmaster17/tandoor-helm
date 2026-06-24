@@ -27,6 +27,23 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      initContainers:
+        - name: wait-for-db
+          image: "{{ .Values.tandoor.initContainer.image.repository }}:{{ .Values.tandoor.initContainer.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.tandoor.initContainer.image.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h $DB_HOST -p $DB_PORT -U $DB_USER; do
+                echo "Waiting for database to be ready..."
+                sleep 5
+              done
+          envFrom:
+            - configMapRef:
+                name: {{ include "tandoor-helm.fullname" . }}-env
+            - secretRef:
+                name: {{ include "tandoor-helm.secretName" . }}
       containers:
         - name: web-recipes
           image: "{{ .Values.tandoor.image.repository }}:{{ .Values.tandoor.image.tag | default .Chart.AppVersion }}"
