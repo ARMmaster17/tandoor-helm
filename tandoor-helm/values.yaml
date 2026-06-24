@@ -15,7 +15,7 @@ tandoor:
   config:
     # Required settings
     SECRET_KEY_FILE: ""
-    ALLOWED_HOSTS: recipies.example.com
+    ALLOWED_HOSTS: "*"
     DB_ENGINE: django.db.backends.postgresql
     DATABASE_URL: ""
     DB_OPTIONS: "{}"
