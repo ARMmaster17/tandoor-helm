@@ -29,8 +29,8 @@ spec:
       {{- end }}
       initContainers:
         - name: wait-for-db
-          image: "{{ .Values.tandoor.initContainer.image.repository }}:{{ .Values.tandoor.initContainer.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.tandoor.initContainer.image.pullPolicy }}
+          image: "{{ .Values.postgres.image.repository }}:{{ .Values.postgres.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.postgres.image.pullPolicy }}
           command:
             - sh
             - -c
