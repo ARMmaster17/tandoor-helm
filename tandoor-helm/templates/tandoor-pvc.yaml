@@ -1,0 +1,35 @@
+{{- if .Values.tandoor.persistence.static.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "tandoor-helm.staticPvcName" . }}
+  labels:
+    {{- include "tandoor-helm.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    {{- toYaml .Values.tandoor.persistence.static.accessModes | nindent 4 }}
+  {{- with .Values.tandoor.persistence.static.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.tandoor.persistence.static.size }}
+---
+{{- end }}
+{{- if .Values.tandoor.persistence.media.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "tandoor-helm.mediaPvcName" . }}
+  labels:
+    {{- include "tandoor-helm.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    {{- toYaml .Values.tandoor.persistence.media.accessModes | nindent 4 }}
+  {{- with .Values.tandoor.persistence.media.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.tandoor.persistence.media.size }}
+{{- end }}

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "tandoor-helm.fullname" . }}
+  labels:
+    {{- include "tandoor-helm.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.tandoor.service.type }}
+  ports:
+    - port: {{ .Values.tandoor.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "tandoor-helm.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: web
