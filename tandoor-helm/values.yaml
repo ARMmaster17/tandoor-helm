@@ -17,7 +17,6 @@ tandoor:
     SECRET_KEY_FILE: ""
     ALLOWED_HOSTS: "*"
     DB_ENGINE: django.db.backends.postgresql
-    DATABASE_URL: ""
     DB_OPTIONS: "{}"
 
     # Optional settings - Server configuration
@@ -32,7 +31,7 @@ tandoor:
     GUNICORN_THREADS: "2"
     GUNICORN_TIMEOUT: "30"
     GUNICORN_MEDIA: "0"
-    CSRF_TRUSTED_ORIGINS: "[]"
+    CSRF_TRUSTED_ORIGINS: ""
     CORS_ALLOW_ALL_ORIGINS: "0"
     SESSION_COOKIE_DOMAIN: ""
     SESSION_COOKIE_NAME: sessionid
@@ -61,7 +60,7 @@ tandoor:
     SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT: "0"
     ALLAUTH_TRUSTED_PROXY_COUNT: "1"
     REMOTE_USER_AUTH: "0"
-    LDAP_AUTH: "0"
+    LDAP_AUTH: ""
     AUTH_LDAP_SERVER_URI: ""
     AUTH_LDAP_BIND_DN: ""
     AUTH_LDAP_USER_SEARCH_BASE_DN: ""
