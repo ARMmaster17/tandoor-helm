@@ -10,7 +10,6 @@ data:
   DB_ENGINE: {{ .Values.tandoor.config.DB_ENGINE | quote }}
   POSTGRES_HOST: {{ include "tandoor-helm.postgresServiceName" . | quote }}
   POSTGRES_PORT: {{ .Values.postgres.service.port | quote }}
-  DATABASE_URL: {{ .Values.tandoor.config.DATABASE_URL | quote }}
   DB_OPTIONS: {{ .Values.tandoor.config.DB_OPTIONS | quote }}
 
   {{- $optional := omit .Values.tandoor.config "SECRET_KEY_FILE" "ALLOWED_HOSTS" "DB_ENGINE" "DATABASE_URL" "DB_OPTIONS" -}}
